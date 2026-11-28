@@ -13,3 +13,13 @@ To Start
   1. AWS AI Programmer.
   2. Applied Data Science Lab by WorldQuant University
 
+## Tests
+
+From the repository root, using Python 3.10 or later:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests do not call live APIs.

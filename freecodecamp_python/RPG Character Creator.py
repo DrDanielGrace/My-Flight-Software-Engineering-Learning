@@ -30,7 +30,7 @@ def create_character(name, strength, intelligence, charisma):
     if sum([strength, intelligence, charisma]) != 7:
         return "The character should start with 7 points"
 
-    # Generates the dot bars with a total length of 3
+    # Generates the dot bars with a total length of 10
 
     # Multiple "full_dot" by starting value, then multiple "empty_dot" by the remaining space after running calculations of the remaining value
     # Concatinate them together with +

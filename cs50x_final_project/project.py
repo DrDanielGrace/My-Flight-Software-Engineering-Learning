@@ -2,23 +2,19 @@ import math
 
 
 def main():
-    #  Infinite loop to Ask user for floating inputs
-    while True:
-        try:
-            x = float(input("Input your x coordinates: "))
-            y = float(input("Input your y coordinates: "))
-            speed = float(input("Drone Speed (m/s): "))
-            battery_capacity = float(input("Available Battery (mAh): "))
-            consumption_rate = float(input("Battery Consumption Rate (mAh/s): "))
-            break
-
-        except ValueError:
-            continue
+    x = read_number("Input your x coordinates: ")
+    y = read_number("Input your y coordinates: ")
+    speed = read_number("Drone Speed (m/s): ", positive=True)
+    battery_capacity = read_number("Available Battery (mAh): ", nonnegative=True)
+    consumption_rate = read_number("Battery Consumption Rate (mAh/s): ", nonnegative=True)
 
     # Variables that stores all the calculated data
     distance = calculate_distance(x, y)
-    flight_time = calculate_flight_time(distance, speed)
+    flight_time = calculate_flight_time(2 * distance, speed)
     required_battery = calculate_battery(flight_time, consumption_rate)
+    if not all(map(math.isfinite, (distance, flight_time, required_battery))):
+        print("Mission values are too large to calculate.")
+        return
     feasible = check_feasibility(battery_capacity, required_battery)
 
     # Dictionary that takes all the data
@@ -40,9 +36,26 @@ def main():
     export_mission(data, "mission_log.txt")
 
 
+def read_number(prompt, *, positive=False, nonnegative=False):
+    while True:
+        try:
+            value = float(input(prompt))
+        except ValueError:
+            print("Enter a valid number.")
+            continue
+        if not math.isfinite(value):
+            print("Enter a finite number.")
+        elif positive and value <= 0:
+            print("Enter a number greater than zero.")
+        elif nonnegative and value < 0:
+            print("Enter zero or a positive number.")
+        else:
+            return value
+
+
 # Function to calculate the distance in metres using pythagoras theorem
 def calculate_distance(x, y):
-    distance = math.sqrt(x**2 + y**2)
+    distance = math.hypot(x, y)
     return distance
 
 
@@ -92,11 +105,11 @@ Required Battery: {format_number(data["required_battery"])} mAh
 Available Battery: {format_number(data["battery_capacity"])} mAh
 Mission Feasible: {data["feasible"]}
 """
-    with open("mission_log.txt", "w") as file:
+    with open(filename, "w") as file:
         file.write(mission_log)
 
     print(mission_log)  # variable that stores the data in the export_mission function
-    print("Mission saved to mission_log.txt")
+    print(f"Mission saved to {filename}")
 
 
 if __name__ == "__main__":
