@@ -23,7 +23,3 @@ python -m pytest
 ```
 
 The tests do not call live APIs.
-
-## Reuse
-
-This repository does not currently specify a license. Ask the owner before reusing or redistributing its code.
