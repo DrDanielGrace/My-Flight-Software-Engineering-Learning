@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+mission_log.txt
+flights_*.csv
+flights_*.txt

@@ -87,8 +87,9 @@ rather than something ambitious and broken.
 ## Files
 
 - `project.py` — the main program
-- `test_project.py` — three pytest tests for core functions
+- `test_project.py` — pytest tests for core functions and report generation
 - `mission_log.txt` — auto generated after every run
+- `sample_mission_log.txt` — checked-in example of a round-trip report
 - `README.md` — this file
 
 ## Tests
@@ -97,9 +98,9 @@ rather than something ambitious and broken.
 pytest test_project.py
 ```
 
-Three tests covering:
+Tests cover:
 - Distance calculation using the 3, 4, 5 triangle
 - Flight time equals distance divided by speed
 - Battery equals flight time multiplied by consumption rate
 
-All three pass at 100%.
+- Round-trip feasibility, invalid input retries, and the export path

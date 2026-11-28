@@ -49,7 +49,7 @@ def decrypt(text, shift):
     return caesar(text, shift, encrypt=False)
 
 
-# Decrypt a hidden message using a shift of 13 
-encrypted_text = 'Pbhentr vf sbhaq va hayvxryl cynprf.'
-decrypted_text = decrypt(encrypted_text, 13)
-print(decrypted_text)
+if __name__ == '__main__':
+    encrypted_text = 'Pbhentr vf sbhaq va hayvxryl cynprf.'
+    decrypted_text = decrypt(encrypted_text, 13)
+    print(decrypted_text)
