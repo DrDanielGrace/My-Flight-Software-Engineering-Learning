@@ -1,15 +1,31 @@
-# My-Flight-Software-Engineering-Learning
-In this repo, every code, software or pratice with or learn in the tutorials or classes, I will post them here
+# My Flight Software Engineering Learning
 
-Courses
+**Status: archived learning repository.** This repo holds early coursework,
+exercises, and prototypes (2026) kept for reference. It is not active
+production work.
 
-In Progress
-  1. Khan Academy - Mathematics: Algebra 1 & 2, Geometry & Trigonometry, Calculus 1 & 2, Linear Algebra
-  2. Harvard CS50x - Scratch, C programming: (Arrays, Algorithms, Memory, Data Structures), Python, SQL, HTML/CSS, AI, Flask.
-  3. Stephen Ulibari - Game Development using C++ in Unreal Engine.
+## Contents
 
+- `Live_Flight_Tracker_cs50p_final_project/` — CS50P final project: a live
+  flight tracker CLI in Python.
+- `cs50x_final_project/` — CS50x final project with tests.
+- `freecodecamp_python/` — freeCodeCamp Python exercises (Caesar cipher, RPG
+  character creator, bill calculators, pin extractor).
+- Study notes — `Learning pathway`, `Mathematics Journey.md`, `April 2026.md`,
+  `Personal Projects.md`, `UoPeople CS.md`, `career_roadmap.md` — covering
+  CS50x, CS50P, freeCodeCamp Python, and Khan Academy math
+  (algebra, geometry, trigonometry, calculus, linear algebra).
 
-To Start
-  1. AWS AI Programmer.
-  2. Applied Data Science Lab by WorldQuant University
+## Current work
 
+For current production aerospace and systems engineering work, see:
+
+- [Aerospace Command](https://aerospace.creativegrace.tech)
+  (`aerospace-creativegrace`) — live ADS-B radar, SGP4 orbital mechanics,
+  METAR weather, and Flight Deck dispatch calculators.
+- [RunwayGuard-RT](https://github.com/DrDanielGrace/runway-guard-qnx) —
+  deterministic runway-incursion safety arbiter on QNX Neutrino 8.0 (C11).
+- [SkyPass](https://github.com/DrDanielGrace/skypass) — offline-first visible
+  satellite pass predictor (SGP4 / Skyfield).
+- [Qt 6.12 Accessibility Re-entrancy Fixes](https://github.com/DrDanielGrace/qt-accessible-table-reentrancy-fix) —
+  dSYM symbolication, AddressSanitizer reproducers, and Qt Gerrit patches.
